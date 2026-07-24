@@ -70,12 +70,12 @@ const styles = {
   welcome: {
     fontSize: '32px',
     fontWeight: 700,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     margin: '0 0 8px 0',
   },
   subtitle: {
     fontSize: '16px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     margin: 0,
   },
   grid: {
@@ -84,8 +84,8 @@ const styles = {
     gap: '24px',
   },
   card: {
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '32px',
     display: 'flex',
@@ -105,12 +105,12 @@ const styles = {
   cardTitle: {
     fontSize: '20px',
     fontWeight: 600,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     margin: '0 0 12px 0',
   },
   cardDescription: {
     fontSize: '14px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     margin: '0 0 24px 0',
     lineHeight: 1.6,
     flex: 1,

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../../features/auth/useAuth';
 import { 
@@ -8,13 +8,34 @@ import {
   History, 
   User, 
   LogOut, 
-  Terminal 
+  Terminal,
+  Sun,
+  Moon,
+  Settings
 } from 'lucide-react';
 
 export const AppLayout = () => {
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    return saved || 'light';
+  });
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   const handleLogout = async () => {
     await logout();
@@ -26,6 +47,7 @@ export const AppLayout = () => {
     { label: 'Schemas', path: '/schemas', icon: Database },
     { label: 'SQL Terminal', path: '/query', icon: Code },
     { label: 'History', path: '/history', icon: History },
+    { label: 'Settings', path: '/settings', icon: Settings },
   ];
 
   return (
@@ -65,6 +87,10 @@ export const AppLayout = () => {
               <p style={styles.userEmail}>{user?.email || 'user@example.com'}</p>
             </div>
           </div>
+          <button style={styles.themeToggleBtn} onClick={toggleTheme}>
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+          </button>
           <button style={styles.logoutButton} onClick={handleLogout}>
             <LogOut size={16} />
             <span>Sign Out</span>
@@ -85,15 +111,15 @@ const styles = {
     display: 'flex',
     height: '100vh',
     width: '100vw',
-    backgroundColor: '#0a0b10', // Dark space background
-    color: '#f3f4f6',
+    backgroundColor: 'var(--bg-primary)',
+    color: 'var(--text-primary)',
     fontFamily: 'Inter, system-ui, sans-serif',
     overflow: 'hidden',
   },
   sidebar: {
     width: '260px',
-    backgroundColor: '#11131c', // Sleek dashboard panel background
-    borderRight: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    borderRight: '1px solid var(--border-color)',
     display: 'flex',
     flexDirection: 'column',
     height: '100%',
@@ -102,7 +128,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     padding: '24px',
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
   },
   logoIcon: {
     color: '#6366f1',
@@ -112,7 +138,7 @@ const styles = {
     fontSize: '18px',
     fontWeight: 700,
     letterSpacing: '0.05em',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     textTransform: 'uppercase',
   },
   nav: {
@@ -128,7 +154,7 @@ const styles = {
     gap: '12px',
     padding: '10px 16px',
     borderRadius: '8px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     textDecoration: 'none',
     fontSize: '14px',
     fontWeight: 500,
@@ -136,17 +162,17 @@ const styles = {
   },
   navLinkActive: {
     backgroundColor: 'rgba(99, 102, 241, 0.1)',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
   },
   navIcon: {
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
   },
   navIconActive: {
     color: '#6366f1',
   },
   footer: {
     padding: '16px',
-    borderTop: '1px solid #1f222f',
+    borderTop: '1px solid var(--border-color)',
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
@@ -160,11 +186,11 @@ const styles = {
     width: '32px',
     height: '32px',
     borderRadius: '50%',
-    backgroundColor: '#1f222f',
+    backgroundColor: 'var(--bg-tertiary)',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
   },
   userInfo: {
     flex: 1,
@@ -173,7 +199,7 @@ const styles = {
   userName: {
     fontSize: '13px',
     fontWeight: 600,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     margin: 0,
     whiteSpace: 'nowrap',
     overflow: 'hidden',
@@ -181,11 +207,27 @@ const styles = {
   },
   userEmail: {
     fontSize: '11px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     margin: 0,
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
+  },
+  themeToggleBtn: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '8px',
+    width: '100%',
+    padding: '8px 0',
+    backgroundColor: 'var(--bg-tertiary)',
+    border: '1px solid var(--border-color)',
+    borderRadius: '6px',
+    color: 'var(--text-primary)',
+    fontSize: '13px',
+    fontWeight: 500,
+    cursor: 'pointer',
+    transition: 'all 0.2s ease',
   },
   logoutButton: {
     display: 'flex',

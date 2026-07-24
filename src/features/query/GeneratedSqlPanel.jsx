@@ -64,32 +64,14 @@ export const GeneratedSqlPanel = ({ result, onExecute, executing }) => {
         <p style={styles.explanationText}>{result.explanation}</p>
       </div>
 
-      {/* Execution panel buttons */}
-      <footer style={styles.footer}>
-        {!allowed ? (
-          <div style={styles.blockedAlert}>
-            <ShieldAlert size={16} />
-            <span>Query execution blocked: contains unsafe or structural modifying commands.</span>
-          </div>
-        ) : (
-          <button
-            onClick={handleExecute}
-            disabled={executing}
-            style={executing ? { ...styles.executeButton, ...styles.executeButtonLoading } : styles.executeButton}
-          >
-            <Play size={16} fill="#ffffff" />
-            <span>{executing ? 'Executing Query...' : 'Execute SELECT'}</span>
-          </button>
-        )}
-      </footer>
     </div>
   );
 };
 
 const styles = {
   container: {
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '24px',
     display: 'flex',
@@ -100,7 +82,7 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
     paddingBottom: '14px',
   },
   headerTitleArea: {
@@ -114,7 +96,7 @@ const styles = {
   headerTitle: {
     fontSize: '14px',
     fontWeight: 600,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
   },
@@ -122,16 +104,16 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '6px',
-    backgroundColor: '#0a0b10',
+    backgroundColor: 'var(--bg-primary)',
     padding: '4px 10px',
     borderRadius: '6px',
-    border: '1px solid #1f222f',
+    border: '1px solid var(--border-color)',
   },
   editorBox: {
     position: 'relative',
-    backgroundColor: '#0a0b10',
+    backgroundColor: 'var(--bg-primary)',
     borderRadius: '8px',
-    border: '1px solid #1f222f',
+    border: '1px solid var(--border-color)',
     overflow: 'hidden',
   },
   pre: {
@@ -147,7 +129,7 @@ const styles = {
   textarea: {
     width: '100%',
     minHeight: '120px',
-    backgroundColor: '#0a0b10',
+    backgroundColor: 'var(--bg-primary)',
     border: 'none',
     color: '#34d399',
     fontFamily: 'SFMono-Regular, Consolas, Monaco, monospace',
@@ -158,8 +140,8 @@ const styles = {
     lineHeight: 1.5,
   },
   editorControls: {
-    backgroundColor: 'rgba(10, 11, 16, 0.9)',
-    borderTop: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-tertiary)',
+    borderTop: '1px solid var(--border-color)',
     padding: '8px 12px',
     display: 'flex',
     justifyContent: 'flex-end',
@@ -167,7 +149,7 @@ const styles = {
   editToggle: {
     backgroundColor: 'transparent',
     border: 'none',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     fontSize: '12px',
     cursor: 'pointer',
     fontWeight: 500,
@@ -181,13 +163,13 @@ const styles = {
   boxLabel: {
     fontSize: '12px',
     fontWeight: 700,
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
     textTransform: 'uppercase',
     margin: 0,
   },
   explanationText: {
     fontSize: '14px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     margin: 0,
     lineHeight: 1.5,
   },

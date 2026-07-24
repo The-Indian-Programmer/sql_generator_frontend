@@ -171,12 +171,12 @@ const styles = {
   },
   loadingText: {
     fontSize: '14px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     margin: 0,
   },
   summaryBox: {
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '24px',
   },
@@ -192,12 +192,12 @@ const styles = {
   summaryTitle: {
     fontSize: '14px',
     fontWeight: 600,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
   },
   summaryPre: {
-    backgroundColor: '#0a0b10',
+    backgroundColor: 'var(--bg-primary)',
     padding: '16px',
     borderRadius: '8px',
     color: '#34d399', // Green text for terminal-like feel
@@ -206,7 +206,7 @@ const styles = {
     overflowX: 'auto',
     margin: 0,
     lineHeight: 1.5,
-    border: '1px solid #1f222f',
+    border: '1px solid var(--border-color)',
   },
   workspace: {
     display: 'flex',
@@ -215,8 +215,8 @@ const styles = {
   },
   sidePanel: {
     width: '220px',
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     display: 'flex',
     flexDirection: 'column',
@@ -225,10 +225,10 @@ const styles = {
   panelTitle: {
     fontSize: '13px',
     fontWeight: 700,
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
     textTransform: 'uppercase',
     padding: '16px 20px',
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
     margin: 0,
   },
   tableList: {
@@ -248,7 +248,7 @@ const styles = {
     backgroundColor: 'transparent',
     border: 'none',
     borderRadius: '6px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     fontSize: '13px',
     textAlign: 'left',
     cursor: 'pointer',
@@ -256,13 +256,13 @@ const styles = {
   },
   tableItemActive: {
     backgroundColor: 'rgba(99, 102, 241, 0.1)',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontWeight: 500,
   },
   detailsContent: {
     flex: 1,
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '24px',
     overflowY: 'auto',
@@ -275,7 +275,7 @@ const styles = {
   detailTitle: {
     fontSize: '18px',
     fontWeight: 600,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     margin: 0,
   },
   tableNameHighlight: {
@@ -288,15 +288,15 @@ const styles = {
   },
   th: {
     padding: '12px 16px',
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
     fontSize: '12px',
     fontWeight: 600,
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
     textTransform: 'uppercase',
   },
   td: {
     padding: '14px 16px',
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
     fontSize: '14px',
   },
   columnNameArea: {
@@ -308,16 +308,16 @@ const styles = {
     color: '#f59e0b',
   },
   columnName: {
-    color: '#ffffff',
+    color: 'var(--text-primary)',
   },
   columnNamePk: {
     color: '#f59e0b',
     fontWeight: 600,
   },
   typeBadge: {
-    backgroundColor: '#0a0b10',
-    color: '#9ca3af',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-primary)',
+    color: 'var(--text-secondary)',
+    border: '1px solid var(--border-color)',
     padding: '2px 8px',
     borderRadius: '4px',
     fontFamily: 'monospace',
@@ -345,13 +345,13 @@ const styles = {
   },
   relsSection: {
     marginTop: '16px',
-    borderTop: '1px solid #1f222f',
+    borderTop: '1px solid var(--border-color)',
     paddingTop: '20px',
   },
   relsTitle: {
     fontSize: '14px',
     fontWeight: 600,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     margin: '0 0 12px 0',
   },
   relsList: {
@@ -363,17 +363,17 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
-    backgroundColor: '#0a0b10',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-primary)',
+    border: '1px solid var(--border-color)',
     padding: '12px 16px',
     borderRadius: '8px',
   },
   relIcon: {
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
   },
   relText: {
     fontSize: '13px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
   },
   noTableSelected: {
     display: 'flex',
@@ -381,7 +381,7 @@ const styles = {
     justifyContent: 'center',
     alignItems: 'center',
     height: '100%',
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
     gap: '12px',
   },
 };

@@ -112,16 +112,16 @@ const styles = {
     alignItems: 'center',
     height: '100vh',
     width: '100vw',
-    backgroundColor: '#0a0b10', // Dark space background
+    backgroundColor: 'var(--bg-primary)', // Dark space background
     fontFamily: 'Inter, system-ui, sans-serif',
   },
   card: {
     width: '420px',
-    backgroundColor: '#11131c', // Sleek card background
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)', // Sleek card background
+    border: '1px solid var(--border-color)',
     borderRadius: '16px',
     padding: '40px',
-    boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.3)',
+    boxShadow: 'var(--shadow)',
   },
   logoArea: {
     display: 'flex',
@@ -146,12 +146,12 @@ const styles = {
   title: {
     fontSize: '24px',
     fontWeight: 700,
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     margin: '0 0 8px 0',
   },
   subtitle: {
     fontSize: '14px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     margin: 0,
     lineHeight: 1.5,
   },
@@ -178,7 +178,7 @@ const styles = {
   label: {
     fontSize: '13px',
     fontWeight: 500,
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
   },
   inputWrapper: {
     position: 'relative',
@@ -188,15 +188,15 @@ const styles = {
   inputIcon: {
     position: 'absolute',
     left: '14px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
   },
   input: {
     width: '100%',
     padding: '12px 16px 12px 44px',
-    backgroundColor: '#0a0b10',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-primary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '8px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontSize: '14px',
     outline: 'none',
     transition: 'border-color 0.2s, box-shadow 0.2s',
@@ -221,7 +221,7 @@ const styles = {
     marginTop: '28px',
     textAlign: 'center',
     fontSize: '13px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
   },
   link: {
     color: '#6366f1',

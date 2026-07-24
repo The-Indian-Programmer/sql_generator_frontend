@@ -33,6 +33,13 @@ api.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
+    // Attach CSRF Token from document.cookie
+    const match = document.cookie.match(new RegExp('(^| )csrf_token=([^;]*)'));
+    const csrfToken = match ? decodeURIComponent(match[2]) : null;
+    if (csrfToken) {
+      config.headers['X-CSRF-Token'] = csrfToken;
+    }
     
     // Attach unique Request ID correlation tracing header
     const requestId = `req-${Math.random().toString(36).substring(2, 11)}`;
@@ -78,11 +85,22 @@ api.interceptors.response.use(
     try {
       logger.info('Access token expired. Triggering automatic session rotation...');
       
+      // Attach CSRF Token from document.cookie
+      const refreshMatch = document.cookie.match(new RegExp('(^| )csrf_token=([^;]*)'));
+      const refreshCsrfToken = refreshMatch ? decodeURIComponent(refreshMatch[2]) : null;
+      const refreshHeaders = {};
+      if (refreshCsrfToken) {
+        refreshHeaders['X-CSRF-Token'] = refreshCsrfToken;
+      }
+
       // Call token rotation endpoint
       const response = await axios.post(
         `${API_URL}/api/v1/auth/refresh`,
         {},
-        { withCredentials: true } // Crucial for refresh cookies
+        { 
+          withCredentials: true,
+          headers: refreshHeaders
+        }
       );
 
       const { access_token } = response.data;

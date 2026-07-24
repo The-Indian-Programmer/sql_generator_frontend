@@ -3,43 +3,15 @@ import { Search, Play, Trash2, Calendar, Database, ShieldAlert, CheckCircle2, XC
 
 export const QueryHistoryTable = ({ history, schemas, onDelete, onReRun }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
   const [schemaFilter, setSchemaFilter] = useState('all');
 
   const filteredHistory = history.filter((h) => {
     const matchesSearch = h.executed_sql.toLowerCase().includes(searchTerm.toLowerCase()) || 
                           h.user_question.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || h.execution_status === statusFilter;
     const matchesSchema = schemaFilter === 'all' || h.schema_id === schemaFilter;
 
-    return matchesSearch && matchesStatus && matchesSchema;
+    return matchesSearch && matchesSchema;
   });
-
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case 'success':
-        return <CheckCircle2 size={16} style={{ color: '#10b981' }} title="Success" />;
-      case 'failed':
-        return <XCircle size={16} style={{ color: '#ef4444' }} title="Failed" />;
-      case 'blocked':
-        return <ShieldAlert size={16} style={{ color: '#f59e0b' }} title="Blocked" />;
-      default:
-        return null;
-    }
-  };
-
-  const getStatusLabelStyle = (status) => {
-    switch (status) {
-      case 'success':
-        return { color: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)' };
-      case 'failed':
-        return { color: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)' };
-      case 'blocked':
-        return { color: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.1)' };
-      default:
-        return {};
-    }
-  };
 
   return (
     <div style={styles.container}>
@@ -69,17 +41,6 @@ export const QueryHistoryTable = ({ history, schemas, onDelete, onReRun }) => {
               </option>
             ))}
           </select>
-
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            style={styles.select}
-          >
-            <option value="all">All Statuses</option>
-            <option value="success">Success</option>
-            <option value="failed">Failed</option>
-            <option value="blocked">Blocked</option>
-          </select>
         </div>
       </div>
 
@@ -95,9 +56,7 @@ export const QueryHistoryTable = ({ history, schemas, onDelete, onReRun }) => {
               <tr style={styles.tr}>
                 <th style={styles.th}>Date & Schema</th>
                 <th style={styles.th}>NL Prompt / Question</th>
-                <th style={styles.th}>Executed SQL Statement</th>
-                <th style={styles.th}>Metrics</th>
-                <th style={styles.th}>Status</th>
+                <th style={styles.th}>Generated SQL Statement</th>
                 <th style={styles.th}>Actions</th>
               </tr>
             </thead>
@@ -125,32 +84,14 @@ export const QueryHistoryTable = ({ history, schemas, onDelete, onReRun }) => {
                       </pre>
                     </td>
                     <td style={styles.td}>
-                      {item.execution_status === 'success' ? (
-                        <div style={styles.metricsCol}>
-                          <span>{item.row_count} rows</span>
-                          <span style={styles.latencyText}>{item.execution_time_ms} ms</span>
-                        </div>
-                      ) : (
-                        <span style={{ color: '#6b7280' }}>—</span>
-                      )}
-                    </td>
-                    <td style={styles.td}>
-                      <div style={{ ...styles.statusBadge, ...getStatusLabelStyle(item.execution_status) }}>
-                        {getStatusIcon(item.execution_status)}
-                        <span style={styles.statusText}>{item.execution_status}</span>
-                      </div>
-                    </td>
-                    <td style={styles.td}>
                       <div style={styles.actionsCell}>
-                        {item.execution_status === 'success' && (
-                          <button
-                            style={styles.reRunBtn}
-                            onClick={() => onReRun(item)}
-                            title="Load query in terminal"
-                          >
-                            <Play size={14} fill="#ffffff" />
-                          </button>
-                        )}
+                        <button
+                          style={styles.reRunBtn}
+                          onClick={() => onReRun(item)}
+                          title="Load query in terminal"
+                        >
+                          <Play size={14} fill="#ffffff" />
+                        </button>
                         <button
                           style={styles.deleteBtn}
                           onClick={() => onDelete(item.id)}
@@ -194,15 +135,15 @@ const styles = {
   searchIcon: {
     position: 'absolute',
     left: '14px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
   },
   searchInput: {
     width: '100%',
     padding: '10px 14px 10px 40px',
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '8px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontSize: '14px',
     outline: 'none',
   },
@@ -212,27 +153,27 @@ const styles = {
   },
   select: {
     padding: '10px 14px',
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '8px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontSize: '14px',
     outline: 'none',
     cursor: 'pointer',
   },
   emptyState: {
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '40px',
     textAlign: 'center',
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
   },
   tableScroll: {
     overflowX: 'auto',
     borderRadius: '12px',
-    border: '1px solid #1f222f',
-    backgroundColor: '#11131c',
+    border: '1px solid var(--border-color)',
+    backgroundColor: 'var(--bg-secondary)',
   },
   table: {
     width: '100%',
@@ -241,20 +182,20 @@ const styles = {
   },
   th: {
     padding: '14px 16px',
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
     fontSize: '12px',
     fontWeight: 600,
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
     textTransform: 'uppercase',
   },
   td: {
     padding: '16px',
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
     fontSize: '13px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
   },
   tr: {
-    borderBottom: '1px solid #1f222f',
+    borderBottom: '1px solid var(--border-color)',
   },
   schemaCol: {
     display: 'flex',
@@ -263,7 +204,7 @@ const styles = {
   },
   dateText: {
     fontSize: '12px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
   },
   schemaBadge: {
     display: 'inline-flex',
@@ -277,13 +218,13 @@ const styles = {
     width: 'fit-content',
   },
   questionText: {
-    color: '#d1d5db',
+    color: 'var(--text-primary)',
     fontSize: '13px',
   },
   sqlPre: {
     margin: 0,
     padding: '8px 12px',
-    backgroundColor: '#0a0b10',
+    backgroundColor: 'var(--bg-primary)',
     borderRadius: '6px',
     color: '#34d399',
     fontFamily: 'monospace',
@@ -298,7 +239,7 @@ const styles = {
   },
   latencyText: {
     fontSize: '11px',
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
   },
   statusBadge: {
     display: 'inline-flex',

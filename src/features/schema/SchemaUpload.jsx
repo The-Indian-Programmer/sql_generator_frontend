@@ -23,8 +23,9 @@ export const SchemaUpload = ({ onUploadSuccess }) => {
 
   const validateAndUpload = async (file) => {
     setError(null);
-    if (!file.name.endsWith('.sql')) {
-      setError('Invalid file type. Only SQL schema files (.sql) are allowed.');
+    const nameLower = file.name.toLowerCase();
+    if (!nameLower.endsWith('.sql') && !nameLower.endsWith('.dump')) {
+      setError('Invalid file type. Only SQL schema (.sql) and database dump (.dump) files are allowed.');
       return;
     }
 
@@ -119,7 +120,7 @@ export const SchemaUpload = ({ onUploadSuccess }) => {
         <input
           ref={fileInputRef}
           type="file"
-          accept=".sql"
+          accept=".sql,.dump"
           onChange={handleChange}
           style={{ display: 'none' }}
           disabled={uploading}
@@ -134,7 +135,7 @@ export const SchemaUpload = ({ onUploadSuccess }) => {
           <div style={styles.dropZoneContent}>
             <Upload size={32} style={styles.uploadIcon} />
             <p style={styles.dropText}>
-              Drag and drop your <strong>.sql</strong> schema file here, or click to browse
+              Drag and drop your <strong>.sql</strong> or <strong>.dump</strong> schema file here, or click to browse
             </p>
             <p style={styles.dropSubText}>Maximum file size: 10 MB</p>
           </div>
@@ -153,8 +154,8 @@ export const SchemaUpload = ({ onUploadSuccess }) => {
 
 const styles = {
   container: {
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '32px',
@@ -173,35 +174,35 @@ const styles = {
   label: {
     fontSize: '13px',
     fontWeight: 500,
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
   },
   input: {
     padding: '10px 14px',
-    backgroundColor: '#0a0b10',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-primary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '6px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontSize: '14px',
     outline: 'none',
   },
   textarea: {
     padding: '10px 14px',
-    backgroundColor: '#0a0b10',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-primary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '6px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontSize: '14px',
     outline: 'none',
     resize: 'vertical',
     minHeight: '80px',
   },
   dropZone: {
-    border: '2px dashed #1f222f',
+    border: '2px dashed var(--border-color)',
     borderRadius: '8px',
     padding: '40px 20px',
     textAlign: 'center',
     cursor: 'pointer',
-    backgroundColor: 'rgba(10, 11, 16, 0.5)',
+    backgroundColor: 'var(--bg-primary)',
     transition: 'all 0.2s ease',
   },
   dropZoneActive: {
@@ -214,17 +215,17 @@ const styles = {
     alignItems: 'center',
   },
   uploadIcon: {
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     marginBottom: '12px',
   },
   dropText: {
     fontSize: '14px',
-    color: '#9ca3af',
+    color: 'var(--text-secondary)',
     margin: '0 0 6px 0',
   },
   dropSubText: {
     fontSize: '12px',
-    color: '#6b7280',
+    color: 'var(--text-tertiary)',
     margin: 0,
   },
   progressArea: {

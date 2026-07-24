@@ -62,8 +62,8 @@ export const QueryInput = ({ schemas, selectedSchemaId, setSelectedSchemaId, onG
 
 const styles = {
   container: {
-    backgroundColor: '#11131c',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '16px 20px',
     marginBottom: '24px',
@@ -79,10 +79,10 @@ const styles = {
   select: {
     width: '100%',
     padding: '12px 14px',
-    backgroundColor: '#0a0b10',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-primary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '8px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontSize: '14px',
     outline: 'none',
     cursor: 'pointer',
@@ -96,15 +96,15 @@ const styles = {
   inputIcon: {
     position: 'absolute',
     left: '14px',
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
   },
   input: {
     width: '100%',
     padding: '12px 16px 12px 44px',
-    backgroundColor: '#0a0b10',
-    border: '1px solid #1f222f',
+    backgroundColor: 'var(--bg-primary)',
+    border: '1px solid var(--border-color)',
     borderRadius: '8px',
-    color: '#ffffff',
+    color: 'var(--text-primary)',
     fontSize: '14px',
     outline: 'none',
   },
